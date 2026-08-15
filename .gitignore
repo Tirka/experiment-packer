@@ -1,0 +1,6 @@
+.DS_Store
+crash.log
+packer_cache/
+output/
+output-*/
+*.auto.pkrvars.hcl
