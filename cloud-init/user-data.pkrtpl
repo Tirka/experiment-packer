@@ -6,13 +6,18 @@ users:
     groups:
       - adm
       - sudo
-    lock_passwd: true
+    lock_passwd: false
     shell: /bin/bash
     sudo: ALL=(ALL) NOPASSWD:ALL
-    ssh_authorized_keys:
-      - ${ssh_public_key}
+
+chpasswd:
+  expire: false
+  users:
+    - name: ${ssh_username}
+      password: "${ssh_password}"
+      type: text
 
 disable_root: true
-ssh_pwauth: false
+ssh_pwauth: true
 package_update: false
 package_upgrade: false

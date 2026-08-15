@@ -1,6 +1,6 @@
 # Copy this file to image.auto.pkrvars.hcl and update the source values.
-source_image_url      = "file:///absolute/path/to/ubuntu-arm64.img"
-source_image_checksum = "sha256:replace-with-the-image-sha256-digest"
+source_image_url      = "vanilla/noble-server-cloudimg-arm64.img"
+source_image_checksum = "sha256:4a281a921b8d7db952895ab619736f10efe9f63e111fa5b5779ed18f023818aa"
 
 # Homebrew QEMU defaults on Apple Silicon. Override these when QEMU is
 # installed elsewhere.

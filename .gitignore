@@ -3,4 +3,4 @@ crash.log
 packer_cache/
 output/
 output-*/
-*.auto.pkrvars.hcl
+vanilla/

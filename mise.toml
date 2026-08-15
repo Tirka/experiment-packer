@@ -1,0 +1,24 @@
+[tools]
+packer = "latest"
+
+[tasks.download-image]
+description = "Download the vanilla Ubuntu 24.04 cloud image into `./vanilla` directory"
+run = """
+mkdir -p vanilla
+curl -LO --output-dir vanilla https://cloud-images.ubuntu.com/noble/20260814/noble-server-cloudimg-arm64.img
+"""
+
+[tasks.init]
+description = "Download packer plugins and prepare the environment for building the image"
+run = "packer init ."
+
+[tasks.check]
+description = "Check formatting and validate packer configuration"
+run = """
+packer fmt -check .
+packer validate .
+"""
+
+[tasks.build]
+description = "Build the image"
+run = "packer build ."

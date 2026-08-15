@@ -74,6 +74,13 @@ variable "ssh_username" {
   default     = "packer"
 }
 
+variable "ssh_password" {
+  type        = string
+  sensitive   = true
+  description = "Temporary password for the bake-time SSH user. Locked before the image is finalized."
+  default     = "packer"
+}
+
 variable "ssh_timeout" {
   type        = string
   description = "Maximum time to wait for the temporary SSH user."
