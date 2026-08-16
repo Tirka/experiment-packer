@@ -1,5 +1,6 @@
 .DS_Store
 crash.log
+*.retry
 packer_cache/
 output/
 output-*/

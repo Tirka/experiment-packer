@@ -2,7 +2,8 @@
 
 This project uses Packer and QEMU to clone a vanilla Ubuntu ARM64 cloud
 image, boot it with temporary NoCloud metadata, and emit a standalone qcow2
-image. It is intentionally free of application-specific provisioning.
+image. Ansible configures the guest after cloud-init finishes; add packages
+and tasks under `ansible/roles/image`.
 
 The baked image retains cloud-init. Before shutdown, the build removes the
 temporary SSH authorization and cleans cloud-init's logs, seed data, and
@@ -10,7 +11,7 @@ machine identity so the next boot processes fresh datasource metadata.
 
 ## Requirements
 
-- mise
+- mise (installs Packer and ansible-core)
 - QEMU with `qemu-system-aarch64`
 - An Ubuntu ARM64 cloud image in qcow2 format with cloud-init installed
 - ARM64 UEFI code and variable-store firmware files

@@ -1,4 +1,6 @@
 [tools]
+uv = "latest"
+ansible-core = "latest"
 packer = "latest"
 
 [tasks.download-image]

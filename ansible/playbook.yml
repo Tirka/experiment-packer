@@ -1,0 +1,16 @@
+---
+- name: Configure vanilla Ubuntu image
+  hosts: default
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Create user foo with sudo privileges
+      ansible.builtin.user:
+        name: foo
+        # password = hash("bar", sha512, salt)
+        password: "$6$sHsqHmnUFx.wQxP3$dTTttJmrXWfWqPv3ngg6RmSE2NNXtxEopOTG6prvYD627OPstIMzii1mM.mvP94ykn7aHFh.YKpg7gBGLd0If/"
+        groups: sudo
+        append: true
+        state: present
+        create_home: true
+        shell: /bin/bash

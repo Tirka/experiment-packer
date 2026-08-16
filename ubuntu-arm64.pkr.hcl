@@ -55,6 +55,25 @@ build {
       "cloud-init status --wait",
       "test -x /usr/bin/cloud-init",
       "test ! -e /etc/cloud/cloud-init.disabled",
+    ]
+  }
+
+  provisioner "ansible" {
+    playbook_file = "${path.root}/ansible/playbook.yml"
+    user          = var.ssh_username
+    extra_arguments = [
+      "--extra-vars",
+      "ansible_python_interpreter=/usr/bin/python3",
+    ]
+    ansible_env_vars = [
+      "ANSIBLE_HOST_KEY_CHECKING=False",
+      "ANSIBLE_PIPELINING=False",
+    ]
+    sftp_command = "/usr/lib/openssh/sftp-server -e"
+  }
+
+  provisioner "shell" {
+    inline = [
       "sudo passwd -l ${var.ssh_username}",
       "sudo rm -f /etc/ssh/sshd_config.d/50-cloud-init.conf",
       "sudo cloud-init clean --logs --seed --machine-id",
